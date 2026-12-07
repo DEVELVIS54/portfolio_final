@@ -1,973 +1,443 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elvis Sebgo — Développeur Full-Stack Web & Mobile</title>
-    <meta name="description" content="Développeur full-stack web et mobile junior, spécialisé en Python/Django, Spring Boot, Flutter et IA (RAG, LLM). Basé à Ouagadougou, Burkina Faso.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elvis Sebgo · Développeur Full-Stack Web, Mobile & IA</title>
+<meta name="description" content="Elvis Sebgo, développeur full-stack web et mobile junior à Ouagadougou. Django, Spring Boot, Flutter, et IA appliquée (RAG, LLM, pgvector).">
+<meta property="og:title" content="Elvis Sebgo · Développeur Full-Stack Web, Mobile & IA">
+<meta property="og:description" content="Je construis des applications utiles, du backend au mobile, avec une touche d'IA. Basé à Ouagadougou, Burkina Faso.">
+<meta property="og:image" content="https://develvis54.github.io/portfolio_final/photo-elvis.jpg">
+<meta name="theme-color" content="#F6F0E4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2315110D'/><text x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23E8622C'>E.</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F0E4; --paper:#FFFDF8; --ink:#17120D; --muted:#6B6256; --line:#E5DBC8;
+  --orange:#E0592A; --orange-soft:#FBE3D6; --gold:#C9961A; --green:#2F7D4F; --dark:#17120D;
+  --radius:18px;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.08}
+::selection{background:var(--orange);color:#fff}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+/* Bande tissée, clin d'œil au Faso Dan Fani */
+.weave{height:10px;background:
+  repeating-linear-gradient(90deg,var(--orange) 0 18px,var(--ink) 18px 22px,var(--gold) 22px 34px,var(--ink) 34px 38px,var(--green) 38px 52px,var(--ink) 52px 56px)}
 
-    <style>
-        :root {
-            --bg: #F7F2E9;
-            --ink: #15110D;
-            --orange: #E8622C;
-            --gold: #D9A521;
-            --dark: #161210;
-            --muted: #6F675C;
-            --card: #FFFFFF;
-            --border: #E9E1D2;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            background: var(--bg);
-            color: var(--ink);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        h1, h2, h3, h4 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-        
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-        
-        .wrap {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 32px;
-        }
-        
-        ::selection {
-            background: var(--orange);
-            color: #fff;
-        }
+/* NAV */
+nav{position:fixed;inset:12px 0 auto;z-index:50;padding:0 16px}
+.nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(255,253,248,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 22px}
+.logo{font-family:var(--mono);font-weight:500;text-decoration:none;font-size:15px}
+.logo b{color:var(--orange)}
+.nav-links{display:flex;gap:6px;list-style:none}
+.nav-links a{text-decoration:none;font-size:15px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;text-decoration:none;
+  padding:13px 24px;border-radius:999px;border:1.5px solid transparent;transition:transform .2s,background .2s,border-color .2s,color .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--orange)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn-sm{padding:9px 18px;font-size:14.5px}
+.menu-btn{display:none;background:none;border:0;font:600 15px var(--body);padding:8px 12px;cursor:pointer}
 
-        /* NAVBAR */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            padding: 20px 32px;
-        }
-        
-        .nav-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(247, 242, 233, 0.75);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border);
-            border-radius: 100px;
-            padding: 12px 24px;
-        }
-        
-        .logo {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--orange);
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            font-size: 14px;
-            color: var(--muted);
-            font-weight: 500;
-        }
-        
-        .nav-links a:hover {
-            color: var(--ink);
-        }
-        
-        .nav-cta {
-            background: var(--ink);
-            color: var(--bg);
-            font-weight: 600;
-            font-size: 14px;
-            padding: 12px 24px;
-            border-radius: 100px;
-            transition: all .3s;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .nav-cta:hover {
-            background: var(--orange);
-        }
+/* HERO */
+.hero{padding:150px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);
+  border-radius:999px;padding:7px 16px 7px 12px;font-size:14.5px;margin-bottom:26px}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,125,79,.18);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(47,125,79,0)}}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.7rem);font-weight:800;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);max-width:560px;margin-bottom:34px}
+.hero .lead strong{color:var(--ink);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.portrait{position:relative;justify-self:end;width:100%;max-width:360px}
+.portrait img{aspect-ratio:1;object-fit:cover;border-radius:28px;border:1px solid var(--line);position:relative;z-index:1}
+.portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:28px;background:var(--orange);z-index:0}
+.portrait .tag{position:absolute;z-index:2;left:-22px;bottom:26px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px rgba(23,18,13,.08)}
+.portrait .tag span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
-        /* HERO */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 140px;
-            text-align: center;
-        }
-        
-        .hero-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 40px;
-        }
-        
-        /* Photo agrandie au double (520px x 520px) */
-        .hero-image {
-            width: 520px;
-            height: 520px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 6px solid var(--orange);
-            background: var(--orange);
-            animation: float-hero 3s ease-in-out infinite;
-            box-shadow: 0 16px 48px rgba(232, 98, 44, 0.25);
-        }
-        
-        @keyframes float-hero {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-        
-        .hero-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .hero-text h1 {
-            font-size: clamp(2rem, 8vw, 4rem);
-            line-height: 1.1;
-            margin-bottom: 16px;
-            max-width: 900px;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-        
-        .hero-text .highlight {
-            color: var(--orange);
-        }
-        
-        .hero-text > p {
-            font-size: 18px;
-            color: var(--muted);
-            margin-bottom: 40px;
-            max-width: 700px;
-            line-height: 1.8;
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-        
-        .hero-cta {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            animation: fadeInUp 0.8s ease-out 0.6s both;
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .btn {
-            padding: 14px 32px;
-            border-radius: 100px;
-            font-weight: 600;
-            font-size: 15px;
-            border: none;
-            cursor: pointer;
-            transition: all .3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-primary {
-            background: var(--ink);
-            color: var(--bg);
-        }
-        
-        .btn-primary:hover {
-            background: var(--orange);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--ink);
-            border: 1.5px solid var(--border);
-        }
-        
-        .btn-secondary:hover {
-            border-color: var(--orange);
-            color: var(--orange);
-        }
+/* CHIFFRES */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);margin-top:70px}
+.fact{padding:26px 24px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1;margin-bottom:8px}
+.fact span{font-size:14.5px;color:var(--muted)}
 
-        /* PRÉSENTATION SECTION */
-        .presentation-section {
-            padding: 80px 0;
-            background: linear-gradient(135deg, #FFFFFF 0%, #F7F2E9 100%);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .presentation-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 60px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        }
-        
-        .presentation-header {
-            margin-bottom: 40px;
-        }
-        
-        .presentation-header h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-        
-        .presentation-content {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-        
-        .presentation-intro {
-            font-size: 20px;
-            color: var(--orange);
-            line-height: 1.5;
-        }
-        
-        .presentation-text {
-            font-size: 16px;
-            line-height: 1.8;
-            color: var(--ink);
-        }
-        
-        .presentation-highlights {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 24px;
-            margin-top: 32px;
-            padding-top: 32px;
-            border-top: 1px solid var(--border);
-        }
-        
-        .highlight-item {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        
-        .highlight-label {
-            font-size: 13px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--muted);
-        }
-        
-        .highlight-value {
-            font-size: 16px;
-            font-weight: 500;
-            color: var(--ink);
-        }
+/* SECTIONS */
+section{padding:100px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800;margin-top:10px;max-width:640px}
+.sec-head p{color:var(--muted);max-width:380px}
 
-        /* TECHNOLOGIES SHOWCASE */
-        .tech-showcase-section {
-            padding: 120px 0;
-        }
-        
-        .tech-showcase-section h2 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            margin-bottom: 80px;
-            text-align: center;
-        }
-        
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 24px;
-        }
-        
-        .tech-showcase-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-            text-align: center;
-            transition: all .3s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            min-height: 160px;
-            cursor: pointer;
-        }
-        
-        .tech-showcase-card:hover {
-            border-color: var(--orange);
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px rgba(232, 98, 44, 0.15);
-        }
-        
-        .tech-icon {
-            font-size: 40px;
-            line-height: 1;
-        }
-        
-        .tech-showcase-card h3 {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--ink);
-        }
-        
-        .tech-showcase-card p {
-            font-size: 12px;
-            color: var(--muted);
-            margin: 0;
-            line-height: 1.4;
-        }
+/* À PROPOS */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
+.about-text p{margin-bottom:18px;font-size:1.08rem}
+.about-text p:first-child{font-family:var(--display);font-size:1.5rem;line-height:1.35;font-weight:500}
+.side-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.side-card h3{font-size:1.05rem;margin-bottom:14px}
+.side-card + .side-card{margin-top:18px}
+.ticks{list-style:none}
+.ticks li{padding:7px 0 7px 26px;position:relative;font-size:15.5px}
+.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;border-radius:3px;background:var(--orange);transform:rotate(45deg)}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px}
 
-        /* PROJECTS */
-        .projects {
-            padding: 120px 0;
-        }
-        
-        .projects h2 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            margin-bottom: 80px;
-            text-align: center;
-        }
-        
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-        }
-        
-        .project-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 40px;
-            transition: all .3s;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        
-        .project-card:hover {
-            border-color: var(--orange);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 60px rgba(232, 98, 44, 0.15);
-        }
-        
-        .project-tag {
-            display: inline-block;
-            background: rgba(232, 98, 44, 0.1);
-            color: var(--orange);
-            padding: 6px 12px;
-            border-radius: 100px;
-            font-size: 12px;
-            font-weight: 600;
-            width: fit-content;
-        }
-        
-        .project-status {
-            display: inline-block;
-            background: rgba(217, 165, 33, 0.1);
-            color: var(--gold);
-            padding: 4px 10px;
-            border-radius: 100px;
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            width: fit-content;
-            margin-left: auto;
-        }
-        
-        .project-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            justify-content: space-between;
-        }
-        
-        .project-card h3 {
-            font-size: 20px;
-            margin-top: 8px;
-        }
-        
-        .project-description {
-            color: var(--muted);
-            font-size: 15px;
-            line-height: 1.8;
-            margin: 12px 0;
-        }
-        
-        .project-features {
-            list-style: none;
-            margin: 16px 0;
-        }
-        
-        .project-features li {
-            padding: 8px 0;
-            padding-left: 24px;
-            position: relative;
-            font-size: 14px;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-        
-        .project-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--orange);
-            font-weight: bold;
-        }
-        
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 16px;
-        }
-        
-        .tech-tag {
-            background: var(--bg);
-            color: var(--ink);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 500;
-        }
+/* PROJETS */
+.projects{background:var(--dark);color:#EFE7DA}
+.projects .sec-head p{color:#A99F92}
+.projects .label{color:#F08A5D}
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#221B15;border:1px solid #352B22;border-radius:24px;overflow:hidden;margin-bottom:22px}
+.featured-body{padding:44px}
+.featured-visual{background:linear-gradient(160deg,#2B211A,#1A140F);padding:36px;display:flex;align-items:center;justify-content:center;border-left:1px solid #352B22}
+.chat{width:100%;max-width:380px;font-size:14.5px}
+.bubble{border-radius:16px;padding:12px 16px;margin-bottom:12px;line-height:1.5}
+.bubble.q{background:#3A2E24;margin-left:40px;border-bottom-right-radius:4px}
+.bubble.a{background:var(--paper);color:var(--ink);margin-right:20px;border-bottom-left-radius:4px}
+.bubble.a small{display:block;margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--orange)}
+.typing{display:inline-flex;gap:4px;padding:12px 16px;background:var(--paper);border-radius:16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+.p-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.pill{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid #4A3C30;color:#D8CDBE}
+.pill.live{border-color:transparent;background:rgba(224,89,42,.18);color:#F49B73}
+.pill.done{border-color:transparent;background:rgba(47,125,79,.22);color:#8FD3A9}
+.project h3{font-size:1.75rem;margin-bottom:12px;color:#FFF8EE}
+.featured .project h3{font-size:2.2rem}
+.project p{color:#BDB2A3;margin-bottom:16px}
+.project ul{list-style:none;margin-bottom:22px}
+.project li{padding:6px 0 6px 22px;position:relative;color:#D8CDBE;font-size:15.5px}
+.project li::before{content:"→";position:absolute;left:0;color:#F08A5D}
+.stack{display:flex;flex-wrap:wrap;gap:7px}
+.stack span{font-size:13px;background:#2E251D;border-radius:8px;padding:5px 10px;color:#E6DCCD}
+.p-link{display:inline-flex;gap:6px;margin-top:20px;font-weight:600;font-size:15px;color:#F49B73;text-decoration:none;border-bottom:1px solid transparent}
+.p-link:hover{border-color:currentColor}
+.p-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.p-card{background:#221B15;border:1px solid #352B22;border-radius:22px;padding:34px;transition:border-color .25s,transform .25s}
+.p-card:hover{border-color:#6A4A35;transform:translateY(-4px)}
 
-        /* MÉTHODE SECTION */
-        .method-section {
-            padding: 80px 0;
-            background: var(--bg);
-        }
-        
-        .method-section h2 {
-            font-size: 36px;
-            text-align: center;
-            margin-bottom: 16px;
-        }
-        
-        .method-subtitle {
-            text-align: center;
-            color: var(--muted);
-            font-size: 18px;
-            margin-bottom: 60px;
-        }
-        
-        .method-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 32px;
-        }
-        
-        .method-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 40px 32px;
-            text-align: center;
-            transition: all 0.3s;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-        
-        .method-card:hover {
-            border-color: var(--orange);
-            box-shadow: 0 12px 32px rgba(232, 98, 44, 0.08);
-            transform: translateY(-4px);
-        }
-        
-        .method-number {
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--orange);
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        
-        .method-card h3 {
-            font-size: 20px;
-            color: var(--ink);
-        }
-        
-        .method-card p {
-            font-size: 15px;
-            color: var(--muted);
-            line-height: 1.6;
-        }
+/* COMPÉTENCES */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.skill h3{font-size:1.12rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.skill h3 .n{font-family:var(--mono);font-size:12px;color:var(--orange);font-weight:500}
+.skill p{font-size:14.5px;color:var(--muted);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:14px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 11px}
+.skill.ai{background:var(--orange-soft);border-color:#F3C4AD}
+.skill.ai .chips span{background:#FFF4EE;border-color:#F3C4AD}
 
-        /* CTA */
-        .cta-section {
-            padding: 100px 0;
-            text-align: center;
-        }
-        
-        .cta-section h2 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            margin-bottom: 16px;
-        }
-        
-        .cta-section p {
-            font-size: 16px;
-            color: var(--muted);
-            margin-bottom: 32px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
+/* PARCOURS */
+.timeline{position:relative;max-width:760px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.step{position:relative;padding:0 0 38px 46px}
+.step::before{content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:3px solid var(--orange)}
+.step.now::before{background:var(--orange)}
+.step .when{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.step h3{font-size:1.35rem;margin:4px 0 6px}
+.step p{color:var(--muted)}
 
-        /* FOOTER */
-        footer {
-            background: var(--dark);
-            color: #D8D2C8;
-            padding: 60px 0 24px;
-            margin-top: 80px;
-        }
-        
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 32px 40px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            justify-content: space-between;
-            gap: 60px;
-            flex-wrap: wrap;
-        }
-        
-        .footer-col {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        .footer-col h4 {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 16px;
-            color: var(--gold);
-        }
-        
-        .footer-col a, .footer-col p {
-            font-size: 14px;
-            margin-bottom: 12px;
-            color: #B3ADAA;
-            display: block;
-        }
-        
-        .footer-col a:hover {
-            color: #FFFFFF;
-        }
-        
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 24px 32px;
-            font-size: 13px;
-            color: #8B8481;
-            text-align: center;
-        }
+/* CONTACT */
+.contact{padding:0 0 100px}
+.contact-card{background:var(--orange);color:#fff;border-radius:28px;padding:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.contact-card h2{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:800;margin-bottom:16px}
+.contact-card p{font-size:1.1rem;opacity:.92;max-width:480px}
+.c-links{display:flex;flex-direction:column;gap:10px}
+.c-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:14px 18px;font-weight:600;transition:background .2s}
+.c-links a:hover{background:rgba(255,255,255,.24)}
+.c-links a span{font-weight:400;opacity:.85;font-size:14.5px}
 
-        /* WA FLOAT */
-        .wa-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 56px;
-            height: 56px;
-            background: var(--orange);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 20px rgba(232, 98, 44, 0.4);
-            z-index: 90;
-            transition: all .3s;
-        }
-        
-        .wa-float:hover {
-            transform: scale(1.1);
-        }
+footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .hero-text h1 {
-                font-size: 28px;
-            }
-            .hero-image {
-                width: 300px;
-                height: 300px;
-            }
-            .hero-cta {
-                flex-direction: column;
-            }
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            .footer-inner {
-                flex-direction: column;
-                gap: 30px;
-            }
-        }
-    </style>
+/* Apparition au défilement */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .dot,.typing i{animation:none}
+}
+
+/* RESPONSIVE */
+@media (max-width:960px){
+  .hero-grid,.about-grid,.featured,.contact-card{grid-template-columns:1fr}
+  .portrait{justify-self:start;max-width:280px;margin-top:10px}
+  .featured-visual{border-left:0;border-top:1px solid #352B22}
+  .skills{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .nav-links{display:none;position:absolute;top:64px;left:16px;right:16px;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .nav-inner .btn{display:none}
+  .hero{padding-top:120px}
+  section{padding:72px 0}
+  .p-grid,.skills{grid-template-columns:1fr}
+  .featured-body,.p-card{padding:28px}
+  .contact-card{padding:36px 26px}
+  .portrait .tag{left:auto;right:-8px}
+}
+</style>
 </head>
-
 <body>
 
-    <!-- NAVBAR -->
-    <nav>
-        <div class="nav-inner">
-            <a href="#" class="logo">DEVELVIS</a>
-            <div class="nav-links">
-                <a href="#profil">Profil</a>
-                <a href="#competences">Compétences</a>
-                <a href="#projets">Projets</a>
-                <a href="#methode">Méthode</a>
-            </div>
-            <a href="mailto:develvis76@gmail.com" class="nav-cta">Me contacter</a>
+<nav aria-label="Navigation principale">
+  <div class="nav-inner">
+    <a href="#top" class="logo">elvis<b>.</b>dev</a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="cv-sebgo-elvis.pdf" class="btn btn-dark btn-sm" download>Mon CV ↓</a>
+    <button class="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="status"><span class="dot"></span>Disponible pour un stage ou une mission freelance</div>
+        <h1>Je construis des applications <em>utiles</em>, du serveur jusqu'au téléphone.</h1>
+        <p class="lead">Moi c'est <strong>Elvis Sebgo</strong>, développeur full-stack web &amp; mobile à Ouagadougou. Je travaille avec <strong>Django, Spring Boot et Flutter</strong>, et j'intègre l'IA là où elle rend vraiment service.</p>
+        <div class="cta-row">
+          <a href="#projets" class="btn btn-dark">Voir mes projets</a>
+          <a href="cv-sebgo-elvis.pdf" class="btn btn-line" download>Télécharger mon CV</a>
         </div>
-    </nav>
+      </div>
+      <div class="portrait">
+        <img src="photo-elvis.jpg" alt="Portrait d'Elvis Sebgo" width="720" height="720">
+        <div class="tag"><span>Basé à</span>Ouagadougou, Burkina Faso</div>
+      </div>
+    </div>
 
-    <!-- HERO -->
-    <header class="hero">
-        <div class="wrap hero-content">
-            <div class="hero-image">
-                <!-- Photo de profil au double de la taille initiale avec le nom exact -->
-                <img src="WhatsApp Image 2026-08-05 at 00.08.55.jpeg" alt="Elvis Sebgo">
-            </div>
-            <div class="hero-text">
-                <h1>Développeur Full-Stack <span class="highlight">Web & Mobile</span></h1>
-                <p>U-AUBEN • Licence 3 en Génie Logiciel — Conception d'applications complètes : backends Django et Spring Boot, applications mobiles Flutter, et solutions d'IA intégrées.</p>
-                <div class="hero-cta">
-                    <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-                    <a href="mailto:develvis76@gmail.com" class="btn btn-secondary">Discuter d'une opportunité</a>
-                </div>
-            </div>
+    <div class="facts reveal">
+      <div class="fact"><b>1 000+</b><span>textes juridiques indexés dans FasoX IA</span></div>
+      <div class="fact"><b>5</b><span>projets menés de l'idée au code</span></div>
+      <div class="fact"><b>L3</b><span>Génie Logiciel à U-AUBEN</span></div>
+      <div class="fact"><b>4</b><span>langues parlées, dont le mooré</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="weave" aria-hidden="true"></div>
+
+<section id="apropos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="label">01 · À propos</span><h2>Un développeur qui part du problème, pas de la techno.</h2></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>J'aime quand une application change quelque chose de concret dans la vie de quelqu'un.</p>
+        <p>C'est ce qui m'a amené à créer <strong>FasoX IA</strong> : rendre le droit burkinabè accessible en posant une simple question. Puis <strong>Novera</strong>, pour qu'une école garde la main sur ses notes et ses paiements, même quand la connexion coupe.</p>
+        <p>Je suis en Licence 3 de Génie Logiciel à U-AUBEN et je suis en parallèle la formation ASI Hub. Je conçois avec UML, je développe en itérations courtes, et je déploie avec Docker et GitHub Actions pour que ce qui marche chez moi marche aussi en production.</p>
+        <p>J'apprends vite, je travaille bien en équipe, et je préfère livrer une version simple qui fonctionne plutôt qu'une version parfaite qui n'existe pas.</p>
+      </div>
+      <div class="reveal">
+        <div class="side-card">
+          <h3>Ce qu'on peut attendre de moi</h3>
+          <ul class="ticks">
+            <li>Résolution de problèmes et esprit critique</li>
+            <li>Rigueur et autonomie</li>
+            <li>Travail d'équipe et collaboration</li>
+            <li>Adaptation rapide aux nouvelles technologies</li>
+          </ul>
         </div>
-    </header>
-
-    <!-- SECTION PRÉSENTATION / PROFIL -->
-    <section class="presentation-section" id="profil">
-        <div class="wrap">
-            <div class="presentation-card">
-                <div class="presentation-header">
-                    <h2>Profil Professionnel</h2>
-                </div>
-                <div class="presentation-content">
-                    <p class="presentation-intro">Développeur full-stack web et mobile junior, orienté vers le développement d'applications et l'intelligence artificielle.</p>
-                    <p class="presentation-text">Conçoit des applications complètes : backends Django et Spring Boot, applications mobiles Flutter, bases de données PostgreSQL, ainsi que des solutions d'IA intégrant des APIs LLM, le RAG et la recherche vectorielle (pgvector), déployées avec Docker et CI/CD. Rigoureux, autonome et adaptable, il est animé par l'apprentissage continu et le travail en équipe.</p>
-                    
-                    <div class="presentation-highlights">
-                        <div class="highlight-item">
-                            <span class="highlight-label">Formation</span>
-                            <span class="highlight-value">Licence 3 en Génie Logiciel — U-AUBEN</span>
-                        </div>
-                        <div class="highlight-item">
-                            <span class="highlight-label">Formation Pratique</span>
-                            <span class="highlight-value">Formation ASI Hub (ASI BF)</span>
-                        </div>
-                        <div class="highlight-item">
-                            <span class="highlight-label">Localisation</span>
-                            <span class="highlight-value">Ouagadougou, Burkina Faso</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="side-card">
+          <h3>Langues</h3>
+          <div class="langs"><span>Français</span><span>Anglais</span><span>Mooré</span><span>Yaana</span></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- TECHNOLOGIES SHOWCASE -->
-    <section class="tech-showcase-section" id="competences">
-        <div class="wrap">
-            <h2>Compétences & Technologies</h2>
-            <div class="tech-grid">
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">🐍</div>
-                    <h3>Python</h3>
-                    <p>Django / DRF</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">☕</div>
-                    <h3>Java</h3>
-                    <p>Spring Boot</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">📱</div>
-                    <h3>Flutter</h3>
-                    <p>Mobile (Android/iOS)</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">🐘</div>
-                    <h3>PostgreSQL</h3>
-                    <p>& pgvector</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">⚡</div>
-                    <h3>Redis & MySQL</h3>
-                    <p>Bases de données</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">🤖</div>
-                    <h3>Intelligence Artificielle</h3>
-                    <p>APIs LLM, RAG, n8n</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">🐳</div>
-                    <h3>Docker</h3>
-                    <p>& Docker Compose</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">🔄</div>
-                    <h3>CI/CD</h3>
-                    <p>GitHub Actions</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">🐧</div>
-                    <h3>Linux VPS</h3>
-                    <p>Hetzner & Git</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">📐</div>
-                    <h3>Architecture</h3>
-                    <p>REST, MVC, Modulaire</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">📊</div>
-                    <h3>Machine Learning</h3>
-                    <p>XGBoost & Statistiques</p>
-                </div>
-                <div class="tech-showcase-card">
-                    <div class="tech-icon">🌐</div>
-                    <h3>Web Fondations</h3>
-                    <p>HTML/CSS, PHP, Dart, SQL</p>
-                </div>
-            </div>
+<section class="projects" id="projets">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="label">02 · Projets</span><h2>Ce que j'ai construit.</h2></div>
+      <p>Des projets personnels et universitaires, chacun né d'un vrai besoin autour de moi.</p>
+    </div>
+
+    <article class="featured reveal">
+      <div class="featured-body project">
+        <div class="p-meta"><span class="pill">Projet phare</span><span class="pill">IA · Juridique</span></div>
+        <h3>FasoX IA</h3>
+        <p>Un assistant juridique intelligent : on pose une question sur le droit burkinabè, il répond en s'appuyant sur les textes officiels, grâce au RAG et aux APIs LLM.</p>
+        <ul>
+          <li>Plus de 1 000 textes juridiques indexés par recherche sémantique (pgvector)</li>
+          <li>Application mobile Flutter avec réponses affichées en temps réel (streaming)</li>
+          <li>Déployé avec Docker Compose sur un VPS Linux, intégration continue GitHub Actions</li>
+        </ul>
+        <div class="stack"><span>Django</span><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>Flutter</span><span>Docker</span><span>CI/CD</span></div>
+      </div>
+      <div class="featured-visual" aria-hidden="true">
+        <div class="chat">
+          <p style="font-family:var(--mono);font-size:11.5px;color:#8C7F70;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em">Exemple d'échange</p>
+          <div class="bubble q">Quel est le délai de préavis pour un contrat de travail à durée indéterminée ?</div>
+          <div class="bubble a">D'après le Code du travail, le préavis dépend de l'ancienneté et de la catégorie du salarié…<small>Source citée · Code du travail</small></div>
+          <div class="typing"><i></i><i></i><i></i></div>
         </div>
-    </section>
+      </div>
+    </article>
 
-    <!-- PROJECTS SECTION -->
-    <section class="projects" id="projets">
-        <div class="wrap">
-            <h2>Projets Clés</h2>
-            <div class="projects-grid">
+    <div class="p-grid">
+      <article class="p-card project reveal">
+        <div class="p-meta"><span class="pill live">En cours</span><span class="pill">Application desktop</span></div>
+        <h3>Novera</h3>
+        <p>Logiciel de gestion scolaire : élèves, notes, classes, paiements et rôles utilisateurs. Les parents suivent la scolarité de leur enfant, et l'application continue de fonctionner hors ligne.</p>
+        <ul>
+          <li>Interface reliée à un backend Spring Boot pour des données fiables</li>
+          <li>Gestion des années scolaires, subventions et passages en classe</li>
+          <li>Tests automatiques à chaque envoi (GitHub Actions)</li>
+        </ul>
+        <div class="stack"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>SQLite</span></div>
+        <a class="p-link" href="https://github.com/DEVELVIS54/Novera" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a>
+      </article>
 
-                <!-- Projet 1 : FasoX IA -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-tag">IA & Juridique</span>
-                    </div>
-                    <h3>FasoX IA - Assistant Juridique Intelligent</h3>
-                    <p class="project-description">Conception d'une plateforme d'intelligence juridique basée sur le RAG, utilisant des APIs LLM pour l'analyse du droit burkinabè.</p>
-                    <ul class="project-features">
-                        <li>Indexation vectorielle sémantique de plus de 1 000 textes juridiques avec pgvector et PostgreSQL.</li>
-                        <li>Développement d'une application mobile Flutter (Android) connectée via API REST, avec streaming des réponses en temps réel.</li>
-                        <li>Déploiement conteneurisé (Docker Compose) sur VPS Linux, avec intégration continue via GitHub Actions.</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">pgvector</span>
-                        <span class="tech-tag">Redis</span>
-                        <span class="tech-tag">Flutter</span>
-                        <span class="tech-tag">Docker</span>
-                        <span class="tech-tag">CI/CD</span>
-                    </div>
-                </div>
+      <article class="p-card project reveal">
+        <div class="p-meta"><span class="pill">Automatisation IA</span></div>
+        <h3>EasyCv</h3>
+        <p>Un générateur de CV propulsé par l'IA : l'utilisateur renseigne son parcours, le modèle (API Groq) l'aide à reformuler et structurer un CV professionnel.</p>
+        <ul>
+          <li>Backend Django robuste, environnement entièrement conteneurisé</li>
+          <li>Optimisation automatique du contenu selon le profil</li>
+        </ul>
+        <div class="stack"><span>Django</span><span>PostgreSQL</span><span>Groq API</span><span>Docker</span></div>
+      </article>
 
-                <!-- Projet 2 : EasyCv -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-tag">Automatisation IA</span>
-                    </div>
-                    <h3>EasyCv - Générateur de CV par IA</h3>
-                    <p class="project-description">Création d'une plateforme d'automatisation de CV exploitant l'API Groq LLM pour l'optimisation dynamique du contenu.</p>
-                    <ul class="project-features">
-                        <li>Architecture d'un backend Django robuste, couplé à un environnement conteneurisé sous Docker.</li>
-                        <li>Optimisation et structuration intelligente des données professionnelles.</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">Groq API</span>
-                        <span class="tech-tag">Docker</span>
-                    </div>
-                </div>
+      <article class="p-card project reveal">
+        <div class="p-meta"><span class="pill live">En cours</span><span class="pill">Machine learning</span></div>
+        <h3>Value Betting NBA</h3>
+        <p>Un système qui prédit l'issue des matchs NBA et compare ses probabilités à celles des cotes du marché pour repérer les paris sous-évalués.</p>
+        <ul>
+          <li>Collecte et nettoyage des statistiques d'équipes</li>
+          <li>Modèles prédictifs XGBoost et analyse des tendances</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>XGBoost</span><span>Statistiques</span></div>
+        <a class="p-link" href="https://github.com/DEVELVIS54/Value-betting" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a>
+      </article>
 
-                <!-- Projet 3 : Novera -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-tag">Application Desktop</span>
-                        <span class="project-status">En cours</span>
-                    </div>
-                    <h3>Novera</h3>
-                    <p class="project-description">Application de bureau gérant les étudiants, les notes, les salles de classe et les rôles utilisateurs.</p>
-                    <ul class="project-features">
-                        <li>Connexion de l'interface utilisateur à un backend Spring Boot garantissant la persistance et la fiabilité des données.</li>
-                        <li>Gestion modulaire et sécurisée des rôles et des accès utilisateurs.</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">Spring Boot</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">SQLite</span>
-                    </div>
-                </div>
+      <article class="p-card project reveal">
+        <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Projet intégrateur U-AUBEN</span></div>
+        <h3>Gestion immobilière</h3>
+        <p>Une plateforme web qui met en relation clients, bailleurs et agents immobiliers, modélisée en UML avant d'être développée en Django.</p>
+        <ul>
+          <li>Clients : recherche de biens, favoris et prise de rendez-vous</li>
+          <li>Bailleurs : publication de biens à vendre ou à louer, avec photos et tarifs</li>
+          <li>Agents et manager : suivi des clients, statistiques et rapports</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>UML</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-                <!-- Projet 4 : Système de Gestion Immobilière (Projet Intégrateur U-AUBEN) -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-tag">Projet Intégrateur U-AUBEN</span>
-                        <span class="project-status">Réalisé</span>
-                    </div>
-                    <h3>Système de Gestion Immobilière</h3>
-                    <p class="project-description">Plateforme web universitaire de gestion immobilière développée en Django dans le cadre du projet intégrateur (U-AUBEN)[cite: 5], modélisée par objets via UML.</p>
-                    <ul class="project-features">
-                        <li>Module Client : Enregistrement, consultation sécurisée des propriétés (sans exposition des bailleurs), gestion des favoris et prise de rendez-vous[cite: 6].</li>
-                        <li>Module Bailleur : Enregistrement des propriétaires, proposition de biens (types, options de vente/location, tarifs et photos)[cite: 7].</li>
-                        <li>Module Employés : Gestion par les agents commerciaux et supervision centralisée par le manager (affectation des clients, statistiques et édition d'états)[cite: 7].</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Django</span>
-                        <span class="tech-tag">UML</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                    </div>
-                </div>
+<section id="competences">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="label">03 · Compétences</span><h2>Ma boîte à outils.</h2></div>
+      <p>Ce que j'utilise au quotidien, regroupé par usage plutôt que par liste.</p>
+    </div>
+    <div class="skills">
+      <div class="skill reveal"><h3><span class="n">/01</span>Backend &amp; web</h3><p>APIs REST et applications web solides.</p>
+        <div class="chips"><span>Python</span><span>Django / DRF</span><span>Java</span><span>Spring Boot</span><span>PHP</span><span>HTML / CSS</span></div></div>
+      <div class="skill reveal"><h3><span class="n">/02</span>Mobile</h3><p>Applications Android connectées à une API.</p>
+        <div class="chips"><span>Flutter</span><span>Dart</span><span>Streaming temps réel</span></div></div>
+      <div class="skill ai reveal"><h3><span class="n">/03</span>Intelligence artificielle</h3><p>L'IA branchée sur de vraies données.</p>
+        <div class="chips"><span>APIs LLM</span><span>RAG</span><span>pgvector / Embeddings</span><span>Prompt engineering</span><span>n8n</span><span>XGBoost</span></div></div>
+      <div class="skill reveal"><h3><span class="n">/04</span>Données</h3><p>Modéliser, stocker et retrouver vite.</p>
+        <div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>SQLite</span><span>Redis</span><span>SQL</span></div></div>
+      <div class="skill reveal"><h3><span class="n">/05</span>DevOps &amp; outils</h3><p>Du code au serveur, sans surprise.</p>
+        <div class="chips"><span>Docker / Compose</span><span>GitHub Actions</span><span>Linux VPS</span><span>Git</span><span>Postman</span><span>VS Code / Cursor</span></div></div>
+      <div class="skill reveal"><h3><span class="n">/06</span>Conception</h3><p>Réfléchir avant de coder.</p>
+        <div class="chips"><span>UML</span><span>Agile</span><span>MVC</span><span>REST</span><span>Architecture modulaire</span></div></div>
+    </div>
+  </div>
+</section>
 
-                <!-- Projet 5 : Value Betting (IA / Sports) -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="project-tag">Machine Learning</span>
-                        <span class="project-status">En cours</span>
-                    </div>
-                    <h3>Système de Value Betting basé sur l'IA</h3>
-                    <p class="project-description">Système d'analyse et de prédiction de matchs de NBA utilisant des techniques de machine learning et des algorithmes statistiques pour identifier des opportunités de valeur.</p>
-                    <ul class="project-features">
-                        <li>Collecte, nettoyage et préparation de données de performances des équipes NBA.</li>
-                        <li>Entraînement et évaluation de modèles prédictifs basés sur XGBoost et des analyses statistiques de tendances.</li>
-                        <li>Comparaison entre les probabilités estimées par le modèle et les probabilités implicites des cotes du marché.</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">XGBoost</span>
-                        <span class="tech-tag">Machine Learning</span>
-                        <span class="tech-tag">Statistiques</span>
-                    </div>
-                </div>
+<section id="parcours" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="label">04 · Parcours</span><h2>Formation &amp; certifications.</h2></div>
+    </div>
+    <div class="timeline">
+      <div class="step now reveal"><span class="when">En cours</span><h3>Licence 3 · Génie Logiciel</h3><p>U-AUBEN, Université Aube Nouvelle, Ouagadougou</p></div>
+      <div class="step now reveal"><span class="when">En cours</span><h3>Formation ASI Hub</h3><p>Programme pratique organisé par ASI BF</p></div>
+      <div class="step reveal"><span class="when">Certification</span><h3>Python, niveau intermédiaire à avancé</h3><p>Udemy</p></div>
+    </div>
+  </div>
+</section>
 
-            </div>
-        </div>
-    </section>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <h2>Un projet, un stage, une idée ?</h2>
+        <p>Je réponds vite, en français ou en anglais. Le plus simple : un message WhatsApp ou un email.</p>
+      </div>
+      <div class="c-links">
+        <a href="mailto:develvis76@gmail.com">Email <span>develvis76@gmail.com</span></a>
+        <a href="https://wa.me/22654791468" target="_blank" rel="noopener">WhatsApp <span>+226 54 79 14 68</span></a>
+        <a href="https://www.linkedin.com/in/elvis-sebgo-19164b422/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a href="https://github.com/DEVELVIS54" target="_blank" rel="noopener">GitHub <span>DEVELVIS54 ↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- MÉTHODE SECTION -->
-    <section class="method-section" id="methode">
-        <div class="wrap">
-            <h2>Ma Méthode de Travail</h2>
-            <p class="method-subtitle">Rigueur, collaboration et amélioration continue</p>
-            <div class="method-grid">
-                <div class="method-card">
-                    <div class="method-number">01</div>
-                    <h3>Analyse & Conception</h3>
-                    <p class="method-subtitle" style="font-size:14px; margin:0;">Modélisation rigoureuse (UML) et définition des architectures techniques adaptées aux besoins.</p>
-                </div>
-                <div class="method-card">
-                    <div class="method-number">02</div>
-                    <h3>Développement Agile</h3>
-                    <p class="method-subtitle" style="font-size:14px; margin:0;">Approche itérative, intégration de backends robustes et de solutions IA à forte valeur ajoutée.</p>
-                </div>
-                <div class="method-card">
-                    <div class="method-number">03</div>
-                    <h3>Déploiement & CI/CD</h3>
-                    <p class="method-subtitle" style="font-size:14px; margin:0;">Automatisation des tests et des déploiements conteneurisés (Docker, GitHub Actions) sur VPS Linux.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="weave" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Elvis Sebgo · Ouagadougou, Burkina Faso</span>
+    <span>Fait main, avec beaucoup de café ☕</span>
+  </div>
+</footer>
 
-    <!-- CTA SECTION -->
-    <section class="cta-section">
-        <div class="wrap">
-            <h2>Envie de collaborer ?</h2>
-            <p>Je suis ouvert aux opportunités de stage, de freelancing ou de projets innovants en développement web, mobile et intelligence artificielle.</p>
-            <a href="mailto:develvis76@gmail.com" class="btn btn-primary">Me contacter par email</a>
-        </div>
-    </section>
+<script>
+// Menu mobile
+const btn=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');btn.setAttribute('aria-expanded',false)}));
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-col">
-                <h4>Elvis Sebgo</h4>
-                <p>Développeur Full-Stack Web & Mobile. Passionné par l'ingénierie logicielle et l'intelligence artificielle.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Contact</h4>
-                <p>Ouagadougou, Burkina Faso</p>
-                <p>+226 54 79 14 68</p>
-                <a href="mailto:develvis76@gmail.com">develvis76@gmail.com</a>
-            </div>
-            <div class="footer-col">
-                <h4>Liens</h4>
-                <a href="https://github.com/DEVELVIS54" target="_blank">GitHub (DEVELVIS54)</a>
-                <a href="https://www.linkedin.com/in/elvis-sebgo-19164b422/" target="_blank">LinkedIn</a>
-                <a href="https://develvis54.github.io/portfolio_final" target="_blank">Portfolio en ligne</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Elvis Sebgo. Tous droits réservés.</p>
-        </div>
-    </footer>
+// Apparition des blocs au défilement
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-    <!-- WHATSAPP FLOAT -->
-    <a href="https://wa.me/22654791468" target="_blank" class="wa-float" title="Contactez-moi sur WhatsApp">
-        <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.198-.198.347-.764.966-.937 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-    </a>
-
+// Lien actif dans la navigation
+const links=[...menu.querySelectorAll('a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+</script>
 </body>
 </html>
