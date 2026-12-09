@@ -197,6 +197,28 @@ input.clip:focus{border-color:#F08A5D}
 .btn-cv{margin-top:22px;background:#fff;color:var(--orange)}
 .btn-cv:hover{background:var(--ink);color:#fff}
 
+/* Vidéos de présentation des projets */
+.pvid{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#100C08;border:1px solid #352B22;box-shadow:0 24px 50px -28px rgba(0,0,0,.8)}
+.pvid video{width:100%;height:100%;display:block;object-fit:cover}
+.p-card .pvid{margin-bottom:24px}
+.snd{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--body);color:#FFF8EE;
+  background:rgba(23,18,13,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,248,238,.18);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,border-color .2s}
+.snd:hover{background:var(--orange);border-color:var(--orange)}
+.snd[aria-pressed="true"]{background:var(--orange);border-color:var(--orange)}
+.snd svg{width:16px;height:16px}
+.p-links{display:flex;flex-wrap:wrap;gap:18px}
+/* Téléchargements des applications */
+.dl-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dl-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 18px;border-radius:999px;
+  background:var(--orange);color:#fff;border:1.5px solid var(--orange);transition:transform .2s,background .2s,color .2s}
+.dl-btn:hover{transform:translateY(-2px);background:#fff;color:var(--ink);border-color:#fff}
+.dl-btn.alt{background:transparent;color:#F49B73;border-color:#4A3C30}
+.dl-btn.alt:hover{background:#fff;color:var(--ink);border-color:#fff}
+.dl-btn small{font-weight:400;opacity:.8;font-family:var(--mono);font-size:11.5px}
+.dl-note{font-size:13px;color:#9C8F80;margin-top:10px}
+.featured-body .pvid{margin-bottom:26px}
+@media (max-width:720px){.featured-visual:has(.pvid){padding:14px}.snd{padding:9px}.snd span{display:none}}
+
 /* WhatsApp flottant */
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:41;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;
   box-shadow:0 12px 30px rgba(37,211,102,.4);transition:transform .2s}
@@ -367,19 +389,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Déployé avec Docker Compose sur un VPS Linux, intégration continue GitHub Actions</li>
         </ul>
         <div class="stack"><span>Django</span><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>Flutter</span><span>Docker</span><span>CI/CD</span></div>
+        <a class="p-link" href="https://develvis54.github.io/fasox-ia-web/" target="_blank" rel="noopener">Essayer FasoX IA en ligne ↗</a>
       </div>
-      <div class="featured-visual" aria-hidden="true">
-        <div class="chat">
-          <p style="font-family:var(--mono);font-size:11.5px;color:#8C7F70;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em">Exemple d'échange</p>
-          <div class="bubble q">Quel est le délai de préavis pour un contrat de travail à durée indéterminée ?</div>
-          <div class="bubble a">D'après le Code du travail, le préavis dépend de l'ancienneté et de la catégorie du salarié…<small>Source citée · Code du travail</small></div>
-          <div class="typing"><i></i><i></i><i></i></div>
-        </div>
+      <div class="featured-visual">
+        <figure class="pvid">
+          <video src="videos/fasox-ia.mp4" poster="videos/fasox-ia.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : FasoX IA"></video>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo FasoX IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+        </figure>
       </div>
     </article>
 
     <article class="featured flip reveal">
       <div class="featured-body project">
+        <figure class="pvid">
+          <video src="videos/elyon.mp4" poster="videos/elyon.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Elyon"></video>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Elyon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+        </figure>
         <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Réseau local · Sécurité</span></div>
         <h3>Elyon</h3>
         <p>Le copier-coller entre ton téléphone Android et ton PC Windows. Tu copies sur l'un, tu colles sur l'autre, sans Internet, sans compte et sans cloud.</p>
@@ -389,6 +414,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Transfert de fichiers, historique local et application discrète dans la barre des tâches</li>
         </ul>
         <div class="stack"><span>Go</span><span>Flutter</span><span>WebSocket</span><span>mDNS</span><span>AES-256-GCM</span><span>SQLite</span></div>
+        <div class="dl-row">
+          <a class="dl-btn" href="https://github.com/DEVELVIS54/ELYON-FINAL/releases/latest/download/Elyon-Android.apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Android <small>.apk · 23 Mo</small></a>
+          <a class="dl-btn alt" href="https://github.com/DEVELVIS54/ELYON-FINAL/releases/latest/download/Elyon-Windows.zip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Windows <small>.zip · 15 Mo</small></a>
+        </div>
+        <p class="dl-note">Installez les deux, puis appairez-les avec le QR code affiché sur le PC.</p>
         <a class="p-link" href="https://github.com/DEVELVIS54/ELYON-FINAL" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a>
       </div>
       <div class="featured-visual">
@@ -403,6 +433,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
     <div class="p-grid">
       <article class="p-card project reveal">
+        <figure class="pvid">
+          <video src="videos/novera.mp4" poster="videos/novera.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Novera"></video>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Novera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+        </figure>
         <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Application desktop</span></div>
         <h3>Novera</h3>
         <p>Logiciel de gestion scolaire : élèves, notes, classes, paiements et rôles utilisateurs. Les parents suivent la scolarité de leur enfant, et l'application continue de fonctionner hors ligne.</p>
@@ -412,10 +446,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Tests automatiques à chaque envoi (GitHub Actions)</li>
         </ul>
         <div class="stack"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>SQLite</span></div>
+        <div class="dl-row"><a class="dl-btn" href="https://github.com/DEVELVIS54/Novera/releases/latest/download/Novera-Windows.zip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Windows <small>.zip · 67 Mo</small></a></div>
+        <p class="dl-note">Dézippez puis lancez Novera.exe : Java est inclus, rien d'autre à installer.</p>
         <a class="p-link" href="https://github.com/DEVELVIS54/Novera" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a>
       </article>
 
       <article class="p-card project reveal">
+        <figure class="pvid">
+          <video src="videos/easycv.mp4" poster="videos/easycv.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : EasyCv"></video>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo EasyCv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+        </figure>
         <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Automatisation IA</span></div>
         <h3>EasyCv</h3>
         <p>Un générateur de CV propulsé par l'IA : l'utilisateur renseigne son parcours, le modèle (API Groq) l'aide à reformuler et structurer un CV professionnel.</p>
@@ -424,9 +464,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Optimisation automatique du contenu selon le profil</li>
         </ul>
         <div class="stack"><span>Django</span><span>PostgreSQL</span><span>Groq API</span><span>Docker</span></div>
+        <a class="p-link" href="https://easy-cv-wcvo.onrender.com" target="_blank" rel="noopener">Voir le site en ligne ↗</a>
       </article>
 
       <article class="p-card project reveal">
+        <figure class="pvid">
+          <video src="videos/immo-gestion.mp4" poster="videos/immo-gestion.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Gestion immobilière"></video>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Gestion immobilière"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+        </figure>
         <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Projet intégrateur U-AUBEN</span></div>
         <h3>Gestion immobilière</h3>
         <p>Une plateforme web qui met en relation clients, bailleurs et agents immobiliers, modélisée en UML avant d'être développée en Django.</p>
@@ -436,6 +481,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <li>Agents et manager : suivi des clients, statistiques et rapports</li>
         </ul>
         <div class="stack"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>UML</span></div>
+        <a class="p-link" href="https://immo-gestion.onrender.com" target="_blank" rel="noopener">Voir le site en ligne ↗</a>
       </article>
 
       <article class="p-card project wip reveal">
@@ -579,6 +625,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <button class="to-top" aria-label="Revenir en haut de la page">↑</button>
 
 <script>
+// Vidéos des projets : lecture muette quand elles sont visibles, bouton pour activer/couper le son
+(()=>{
+  const figs=[...document.querySelectorAll('.pvid')]; if(!figs.length) return;
+  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const maj=f=>{ const v=f.querySelector('video'), b=f.querySelector('.snd'), on=!v.muted;
+    b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=on?'Couper le son':'Activer le son';
+    b.querySelector('.w').setAttribute('d', on?'M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14':'M23 9l-6 6M17 9l6 6');
+    b.setAttribute('aria-label',(on?'Couper':'Activer')+' le son de la vidéo '+v.getAttribute('aria-label').replace('Vidéo de présentation : ','')); };
+  figs.forEach(f=>{ const v=f.querySelector('video');
+    f.querySelector('.snd').addEventListener('click',()=>{
+      const activer=v.muted;
+      figs.forEach(o=>{ if(o!==f){ o.querySelector('video').muted=true; maj(o); } });
+      v.muted=!activer;
+      if(activer){ v.currentTime=0; v.play().catch(()=>{}); }
+      maj(f); });
+    maj(f); });
+  const vu=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target.querySelector('video');
+    if(e.isIntersecting){ if(!calme || !v.muted) v.play().catch(()=>{}); } else { v.pause(); if(!v.muted){ v.muted=true; maj(e.target); } } }),{threshold:.45});
+  figs.forEach(f=>vu.observe(f));
+})();
+
 // Menu mobile
 const btn=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
 btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
