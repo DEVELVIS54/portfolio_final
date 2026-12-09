@@ -110,7 +110,6 @@ section{padding:100px 0}
 .projects .label{color:#F08A5D}
 .featured{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#221B15;border:1px solid #352B22;border-radius:24px;overflow:hidden;margin-bottom:22px}
 .featured-body{padding:44px}
-.featured-visual{background:linear-gradient(160deg,#2B211A,#1A140F);padding:36px;display:flex;align-items:center;justify-content:center;border-left:1px solid #352B22}
 .chat{width:100%;max-width:380px;font-size:14.5px}
 .bubble{border-radius:16px;padding:12px 16px;margin-bottom:12px;line-height:1.5}
 .bubble.q{background:#3A2E24;margin-left:40px;border-bottom-right-radius:4px}
@@ -135,21 +134,7 @@ section{padding:100px 0}
 .p-link{display:inline-flex;gap:6px;margin-top:20px;font-weight:600;font-size:15px;color:#F49B73;text-decoration:none;border-bottom:1px solid transparent}
 .p-link:hover{border-color:currentColor}
 .featured.flip .featured-body{order:2}
-.featured.flip .featured-visual{order:1;border-left:0;border-right:1px solid #352B22}
-.sync{width:100%;max-width:400px;display:grid;gap:14px}
-.dev{background:#2E251D;border:1px solid #4A3C30;border-radius:16px;padding:16px 18px}
-.dev.phone{width:62%;border-radius:22px}
-.dev.pc{width:80%;justify-self:end}
-.dev-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9C8F80}
-.clip{font-family:var(--mono);font-size:13.5px;background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0 8px}
-.dev small{font-size:12.5px;color:#8FD3A9}
-.wire{display:flex;align-items:center;gap:10px;padding-left:24%;color:#9C8F80;font-family:var(--mono);font-size:11.5px}
-.wire i{width:2px;height:34px;background:repeating-linear-gradient(#F08A5D 0 5px,transparent 5px 10px);background-size:2px 10px;animation:flow 1s linear infinite}
-@keyframes flow{to{background-position:0 10px}}
 .p-card.wip{border-style:dashed;border-color:#5A4636}
-.progress{height:8px;border-radius:999px;background:#2E251D;overflow:hidden;margin:8px 0 12px}
-.progress span{display:block;height:100%;width:40%;border-radius:999px;background:linear-gradient(90deg,#E0592A,#F0A35D);animation:load 2.4s ease-in-out infinite alternate}
-@keyframes load{from{width:30%}to{width:55%}}
 .wip-note{font-size:14.5px;color:#9C8F80!important}
 .p-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .p-card{background:#221B15;border:1px solid #352B22;border-radius:22px;padding:34px;transition:border-color .25s,transform .25s}
@@ -189,11 +174,6 @@ section{padding:100px 0}
 .rotate.out{opacity:0;transform:translateY(-12px)}
 
 /* Démo Elyon */
-.try{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#F08A5D;margin-bottom:2px}
-input.clip{width:100%;border:2px solid transparent;outline:none;display:block}
-input.clip:focus{border-color:#F08A5D}
-.pc .clip.flash{animation:flash .6s}
-@keyframes flash{from{background:#FFE2CF}to{background:var(--paper)}}
 .btn-cv{margin-top:22px;background:#fff;color:var(--orange)}
 .btn-cv:hover{background:var(--ink);color:#fff}
 
@@ -218,6 +198,48 @@ input.clip:focus{border-color:#F08A5D}
 .dl-note{font-size:13px;color:#9C8F80;margin-top:10px}
 .featured-body .pvid{margin-bottom:26px}
 @media (max-width:720px){.featured-visual:has(.pvid){padding:14px}.snd{padding:9px}.snd span{display:none}}
+
+
+/* PROJETS : un fil de couleur par projet, sans dégradé */
+.fil-orange{--c:#E0592A;--ct:#F49B73} .fil-indigo{--c:#5566B8;--ct:#9AA8EC} .fil-vert{--c:#2F7D4F;--ct:#8FD3A9} .fil-or{--c:#C9961A;--ct:#E3B84A} .fil-coton{--c:#EFE7DA;--ct:#EFE7DA}
+.pj-trame{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 20px}
+.pj-fil{display:block;text-decoration:none;background:var(--c);color:#fff;padding:20px 18px;min-height:118px;position:relative;transform-origin:0 50%}
+.pj-fil.fil-or,.pj-fil.fil-coton{color:var(--ink)}
+.pj-fil b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.1}
+.pj-fil span{display:block;margin-top:8px;font-size:14px;line-height:1.35;opacity:.88}
+.pj-fil::after{content:"";position:absolute;left:18px;right:18px;bottom:14px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+.pj-fil:hover::after,.pj-fil:focus-visible::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:no-preference){
+  .pj-trame.in .pj-fil{animation:tisse .7s cubic-bezier(.2,.8,.2,1) both}
+  .pj-trame.in .pj-fil:nth-child(2){animation-delay:.08s}.pj-trame.in .pj-fil:nth-child(3){animation-delay:.16s}
+  .pj-trame.in .pj-fil:nth-child(4){animation-delay:.24s}.pj-trame.in .pj-fil:nth-child(5){animation-delay:.32s}
+  @keyframes tisse{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+.pj{padding-top:72px}
+.pj-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.pj-tete h3{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4.4rem);line-height:.95;color:#FFF8EE;grid-row:span 2;letter-spacing:-.03em}
+.pj-type{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ct)}
+.pj-pitch{font-size:clamp(1.08rem,1.5vw,1.25rem);color:#EFE7DA;max-width:560px;line-height:1.45}
+.pj-corps{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:44px;align-items:start;padding-bottom:56px;border-bottom:6px solid var(--c)}
+.pj .pvid{margin:0}
+.pj-infos h4{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9C8F80;margin-bottom:10px}
+.pj-pts{list-style:none;margin-bottom:26px}
+.pj-pts li{position:relative;padding:10px 0 10px 22px;border-top:1px solid #352B22;font-size:15.5px;line-height:1.45;color:#D8CDBE}
+.pj-pts li:last-child{border-bottom:1px solid #352B22}
+.pj-pts li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:4px;background:var(--c)}
+.pj-stack{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.pj-stack li{font-size:13px;background:#2E251D;border-radius:8px;padding:5px 10px;color:#E6DCCD}
+.pj-dl,.pj-acts{display:flex;flex-wrap:wrap;gap:10px}
+.pj-note{font-size:13.5px;color:#9C8F80;margin:10px 0 16px}
+.pj-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--orange);color:#fff;border:1.5px solid var(--orange);transition:transform .2s,background .2s,color .2s}
+.pj-btn:hover{transform:translateY(-2px);background:#fff;color:var(--ink);border-color:#fff}
+.pj-btn small{font-weight:400;opacity:.8;font-family:var(--mono);font-size:11.5px}
+.pj-line{background:transparent;color:#F49B73;border-color:#4A3C30}
+.pj-encours{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 48px;padding:28px 0;border-top:1px dashed #5A4636;border-bottom:1px dashed #5A4636}
+.pj-encours h3{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);color:#A99F92}
+.pj-encours p{color:#A99F92}
+@media (max-width:960px){.pj-tete,.pj-corps,.pj-encours{grid-template-columns:1fr}.pj-tete h3{grid-row:auto}}
+@media (max-width:720px){.pj-trame{grid-template-columns:1fr}.pj-fil{min-height:0;padding:15px 18px}.pj-fil b,.pj-fil span{display:inline}.pj-fil span{margin-left:10px}}
 
 /* WhatsApp flottant */
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:41;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;
@@ -265,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .typing i,.wire i,.progress span,.pc .clip.flash{animation:none}
+  .typing i{animation:none}
   .rotate{transition:none}
 }
 
@@ -375,122 +397,118 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="label">02 · Projets</span><h2>Ce que j'ai construit.</h2></div>
-      <p>Des projets personnels et universitaires, chacun né d'un vrai besoin autour de moi.</p>
+      <p>Cinq applications nées d'un vrai besoin autour de moi. Chacune a sa vidéo, et toutes sont en ligne ou à télécharger.</p>
     </div>
-
-    <article class="featured reveal">
-      <div class="featured-body project">
-        <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">IA · Juridique</span></div>
-        <h3>FasoX IA</h3>
-        <p>Un assistant juridique intelligent : on pose une question sur le droit burkinabè, il répond en s'appuyant sur les textes officiels, grâce au RAG et aux APIs LLM.</p>
-        <ul>
-          <li>Plus de 1 000 textes juridiques indexés par recherche sémantique (pgvector)</li>
-          <li>Application mobile Flutter avec réponses affichées en temps réel (streaming)</li>
-          <li>Déployé avec Docker Compose sur un VPS Linux, intégration continue GitHub Actions</li>
-        </ul>
-        <div class="stack"><span>Django</span><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>Flutter</span><span>Docker</span><span>CI/CD</span></div>
-        <a class="p-link" href="https://develvis54.github.io/fasox-ia-web/" target="_blank" rel="noopener">Essayer FasoX IA en ligne ↗</a>
-      </div>
-      <div class="featured-visual">
+    <div class="pj-trame reveal" role="navigation" aria-label="Les projets"><a href="#fasox" class="pj-fil fil-orange"><b>FasoX IA</b><span>Assistant juridique</span></a><a href="#elyon" class="pj-fil fil-indigo"><b>Elyon</b><span>Presse-papiers partagé</span></a><a href="#novera" class="pj-fil fil-vert"><b>Novera</b><span>Gestion scolaire</span></a><a href="#easycv" class="pj-fil fil-or"><b>EasyCV</b><span>Générateur de CV par IA</span></a><a href="#immo" class="pj-fil fil-coton"><b>Immo Gestion</b><span>Plateforme immobilière</span></a></div>
+    
+    <article class="pj fil-orange reveal" id="fasox" aria-labelledby="t-fasox">
+      <header class="pj-tete">
+        <h3 id="t-fasox">FasoX IA</h3>
+        <p class="pj-type">Assistant juridique · web + mobile</p>
+        <p class="pj-pitch">Pose une question de droit burkinabè : il répond en s'appuyant sur les textes officiels, et cite ses sources.</p>
+      </header>
+      <div class="pj-corps">
         <figure class="pvid">
           <video src="videos/fasox-ia.mp4" poster="videos/fasox-ia.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : FasoX IA"></video>
-          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo FasoX IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo FasoX IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
+        <div class="pj-infos">
+          <h4>Ce que ça fait</h4>
+          <ul class="pj-pts"><li>Plus de 1 000 textes juridiques retrouvés par recherche sémantique (pgvector)</li><li>Réponses écrites en direct, sur l'application mobile Flutter comme sur le web</li><li>Analyse de contrats en PDF : parties, clauses, points de risque</li></ul>
+          <h4>Avec quoi</h4>
+          <ul class="pj-stack"><li>Django</li><li>PostgreSQL</li><li>pgvector</li><li>Redis</li><li>Flutter</li><li>Docker</li><li>GitHub Actions</li></ul>
+          
+          <div class="pj-acts"><a class="pj-btn" href="https://develvis54.github.io/fasox-ia-web/" target="_blank" rel="noopener">Essayer en ligne</a></div>
+        </div>
       </div>
     </article>
-
-    <article class="featured flip reveal">
-      <div class="featured-body project">
+    <article class="pj fil-indigo reveal" id="elyon" aria-labelledby="t-elyon">
+      <header class="pj-tete">
+        <h3 id="t-elyon">Elyon</h3>
+        <p class="pj-type">Presse-papiers partagé · Android + Windows</p>
+        <p class="pj-pitch">Tu copies sur ton téléphone, tu colles sur ton PC. Sans Internet, sans compte, sans cloud.</p>
+      </header>
+      <div class="pj-corps">
         <figure class="pvid">
           <video src="videos/elyon.mp4" poster="videos/elyon.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Elyon"></video>
-          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Elyon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Elyon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
-        <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Réseau local · Sécurité</span></div>
-        <h3>Elyon</h3>
-        <p>Le copier-coller entre ton téléphone Android et ton PC Windows. Tu copies sur l'un, tu colles sur l'autre, sans Internet, sans compte et sans cloud.</p>
-        <ul>
-          <li>Appairage en 60 secondes par QR code, appareils de confiance mémorisés</li>
-          <li>Échanges chiffrés de bout en bout (AES-256-GCM) avec protection anti-rejeu</li>
-          <li>Transfert de fichiers, historique local et application discrète dans la barre des tâches</li>
-        </ul>
-        <div class="stack"><span>Go</span><span>Flutter</span><span>WebSocket</span><span>mDNS</span><span>AES-256-GCM</span><span>SQLite</span></div>
-        <div class="dl-row">
-          <a class="dl-btn" href="https://github.com/DEVELVIS54/ELYON-FINAL/releases/latest/download/Elyon-Android.apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Android <small>.apk · 23 Mo</small></a>
-          <a class="dl-btn alt" href="https://github.com/DEVELVIS54/ELYON-FINAL/releases/latest/download/Elyon-Windows.zip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Windows <small>.zip · 15 Mo</small></a>
-        </div>
-        <p class="dl-note">Installez les deux, puis appairez-les avec le QR code affiché sur le PC.</p>
-        <a class="p-link" href="https://github.com/DEVELVIS54/ELYON-FINAL" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a>
-      </div>
-      <div class="featured-visual">
-        <div class="sync">
-          <p class="try">Essayez : écrivez sur le téléphone</p>
-          <div class="dev phone"><label class="dev-label" for="elyon-in">Android</label><input id="elyon-in" class="clip" value="git push origin main" maxlength="60" autocomplete="off" spellcheck="false"><small>Copié</small></div>
-          <div class="wire" aria-hidden="true"><i></i><span>Wi-Fi local · chiffré</span></div>
-          <div class="dev pc"><span class="dev-label">Windows</span><div class="clip" id="elyon-out" aria-live="polite">git push origin main</div><small id="elyon-state">Prêt à coller</small></div>
+        <div class="pj-infos">
+          <h4>Ce que ça fait</h4>
+          <ul class="pj-pts"><li>Appairage en moins d'une minute par QR code, appareils de confiance mémorisés</li><li>Échanges chiffrés de bout en bout (AES-256-GCM), protection contre le rejeu</li><li>Envoi de fichiers et historique, depuis la barre des tâches</li></ul>
+          <h4>Avec quoi</h4>
+          <ul class="pj-stack"><li>Go</li><li>Kotlin</li><li>Flutter</li><li>mDNS</li><li>AES-256-GCM</li><li>SQLite</li></ul>
+          <div class="pj-dl"><a class="pj-btn" href="https://github.com/DEVELVIS54/ELYON-FINAL/releases/latest/download/Elyon-Android.apk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger pour Android <small>.apk, 23 Mo</small></a><a class="pj-btn" href="https://github.com/DEVELVIS54/ELYON-FINAL/releases/latest/download/Elyon-Windows.zip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger pour Windows <small>.zip, 15 Mo</small></a></div><p class="pj-note">Installez les deux, puis scannez le QR code affiché sur le PC.</p>
+          <div class="pj-acts"><a class="pj-btn pj-line" href="https://github.com/DEVELVIS54/ELYON-FINAL" target="_blank" rel="noopener">Code source</a></div>
         </div>
       </div>
     </article>
-
-    <div class="p-grid">
-      <article class="p-card project reveal">
+    <article class="pj fil-vert reveal" id="novera" aria-labelledby="t-novera">
+      <header class="pj-tete">
+        <h3 id="t-novera">Novera</h3>
+        <p class="pj-type">Gestion scolaire · desktop Windows</p>
+        <p class="pj-pitch">Notes, moyennes, bulletins, paiements : l'école garde la main sur ses données, même quand la connexion coupe.</p>
+      </header>
+      <div class="pj-corps">
         <figure class="pvid">
           <video src="videos/novera.mp4" poster="videos/novera.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Novera"></video>
-          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Novera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Novera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
-        <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Application desktop</span></div>
-        <h3>Novera</h3>
-        <p>Logiciel de gestion scolaire : élèves, notes, classes, paiements et rôles utilisateurs. Les parents suivent la scolarité de leur enfant, et l'application continue de fonctionner hors ligne.</p>
-        <ul>
-          <li>Interface reliée à un backend Spring Boot pour des données fiables</li>
-          <li>Gestion des années scolaires, subventions et passages en classe</li>
-          <li>Tests automatiques à chaque envoi (GitHub Actions)</li>
-        </ul>
-        <div class="stack"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>SQLite</span></div>
-        <div class="dl-row"><a class="dl-btn" href="https://github.com/DEVELVIS54/Novera/releases/latest/download/Novera-Windows.zip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Windows <small>.zip · 67 Mo</small></a></div>
-        <p class="dl-note">Dézippez puis lancez Novera.exe : Java est inclus, rien d'autre à installer.</p>
-        <a class="p-link" href="https://github.com/DEVELVIS54/Novera" target="_blank" rel="noopener">Voir le code sur GitHub ↗</a>
-      </article>
-
-      <article class="p-card project reveal">
+        <div class="pj-infos">
+          <h4>Ce que ça fait</h4>
+          <ul class="pj-pts"><li>Fonctionne hors ligne (SQLite) et se synchronise avec le serveur au retour de la connexion</li><li>Années scolaires, subvention de l'État, passage en classe et examen national</li><li>Les parents suivent la scolarité de leur enfant ; 102 tests à chaque envoi</li></ul>
+          <h4>Avec quoi</h4>
+          <ul class="pj-stack"><li>Java</li><li>JavaFX</li><li>SQLite</li><li>Spring Boot</li><li>PostgreSQL</li><li>GitHub Actions</li></ul>
+          <div class="pj-dl"><a class="pj-btn" href="https://github.com/DEVELVIS54/Novera/releases/latest/download/Novera-Windows.zip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger pour Windows <small>.zip, 67 Mo</small></a></div><p class="pj-note">Dézippez puis lancez Novera.exe : Java est inclus.</p>
+          <div class="pj-acts"><a class="pj-btn pj-line" href="https://github.com/DEVELVIS54/Novera" target="_blank" rel="noopener">Code source</a></div>
+        </div>
+      </div>
+    </article>
+    <article class="pj fil-or reveal" id="easycv" aria-labelledby="t-easycv">
+      <header class="pj-tete">
+        <h3 id="t-easycv">EasyCV</h3>
+        <p class="pj-type">Générateur de CV par IA · web</p>
+        <p class="pj-pitch">Tu renseignes ton parcours une fois ; l'IA t'aide à le formuler et EasyCV sort un CV PDF propre.</p>
+      </header>
+      <div class="pj-corps">
         <figure class="pvid">
-          <video src="videos/easycv.mp4" poster="videos/easycv.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : EasyCv"></video>
-          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo EasyCv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+          <video src="videos/easycv.mp4" poster="videos/easycv.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : EasyCV"></video>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo EasyCV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
-        <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Automatisation IA</span></div>
-        <h3>EasyCv</h3>
-        <p>Un générateur de CV propulsé par l'IA : l'utilisateur renseigne son parcours, le modèle (API Groq) l'aide à reformuler et structurer un CV professionnel.</p>
-        <ul>
-          <li>Backend Django robuste, environnement entièrement conteneurisé</li>
-          <li>Optimisation automatique du contenu selon le profil</li>
-        </ul>
-        <div class="stack"><span>Django</span><span>PostgreSQL</span><span>Groq API</span><span>Docker</span></div>
-        <a class="p-link" href="https://easy-cv-wcvo.onrender.com" target="_blank" rel="noopener">Voir le site en ligne ↗</a>
-      </article>
-
-      <article class="p-card project reveal">
+        <div class="pj-infos">
+          <h4>Ce que ça fait</h4>
+          <ul class="pj-pts"><li>Biographie, suggestions de compétences et reformulation par l'API Groq</li><li>Score de complétude sur 100, avec des conseils concrets</li><li>Trois mises en page, PDF vectoriel généré avec ReportLab</li></ul>
+          <h4>Avec quoi</h4>
+          <ul class="pj-stack"><li>Django</li><li>PostgreSQL</li><li>API Groq</li><li>ReportLab</li><li>Docker</li></ul>
+          
+          <div class="pj-acts"><a class="pj-btn" href="https://easy-cv-wcvo.onrender.com" target="_blank" rel="noopener">Voir le site</a></div>
+        </div>
+      </div>
+    </article>
+    <article class="pj fil-coton reveal" id="immo" aria-labelledby="t-immo">
+      <header class="pj-tete">
+        <h3 id="t-immo">Immo Gestion</h3>
+        <p class="pj-type">Plateforme immobilière · web · projet intégrateur U-AUBEN</p>
+        <p class="pj-pitch">Clients, bailleurs et agents immobiliers sur une seule plateforme : trouver, publier, gérer.</p>
+      </header>
+      <div class="pj-corps">
         <figure class="pvid">
-          <video src="videos/immo-gestion.mp4" poster="videos/immo-gestion.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Gestion immobilière"></video>
-          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Gestion immobilière"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+          <video src="videos/immo-gestion.mp4" poster="videos/immo-gestion.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Immo Gestion"></video>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Immo Gestion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
-        <div class="p-meta"><span class="pill done">Réalisé</span><span class="pill">Projet intégrateur U-AUBEN</span></div>
-        <h3>Gestion immobilière</h3>
-        <p>Une plateforme web qui met en relation clients, bailleurs et agents immobiliers, modélisée en UML avant d'être développée en Django.</p>
-        <ul>
-          <li>Clients : recherche de biens, favoris et prise de rendez-vous</li>
-          <li>Bailleurs : publication de biens à vendre ou à louer, avec photos et tarifs</li>
-          <li>Agents et manager : suivi des clients, statistiques et rapports</li>
-        </ul>
-        <div class="stack"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>UML</span></div>
-        <a class="p-link" href="https://immo-gestion.onrender.com" target="_blank" rel="noopener">Voir le site en ligne ↗</a>
-      </article>
-
-      <article class="p-card project wip reveal">
-        <div class="p-meta"><span class="pill live">En cours</span><span class="pill">E-commerce</span></div>
-        <h3>Boutique en ligne</h3>
-        <p>Une plateforme e-commerce où les clients parcourent un catalogue, remplissent leur panier et passent commande, avec un espace d'administration pour gérer produits et commandes.</p>
-        <div class="progress" role="img" aria-label="Projet en cours de développement"><span></span></div>
-        <p class="wip-note">En cours de développement, plus de détails bientôt.</p>
-      </article>
+        <div class="pj-infos">
+          <h4>Ce que ça fait</h4>
+          <ul class="pj-pts"><li>Clients : filtres par type, usage, vente ou location et budget ; favoris et demandes de visite</li><li>Bailleurs : publication de biens avec photos et tarifs</li><li>Agents et manager : suivi des clients, statistiques et rapports ; conçu d'abord en UML</li></ul>
+          <h4>Avec quoi</h4>
+          <ul class="pj-stack"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>UML</li></ul>
+          
+          <div class="pj-acts"><a class="pj-btn" href="https://immo-gestion.onrender.com" target="_blank" rel="noopener">Voir le site</a></div>
+        </div>
+      </div>
+    </article>
+    <div class="pj-encours reveal">
+      <h3>Boutique en ligne</h3>
+      <p>En cours de développement : catalogue, panier et commande pour les clients, espace d'administration pour les produits et les commandes.</p>
     </div>
   </div>
 </section>
@@ -669,10 +687,6 @@ toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const words=['utiles','fiables','rapides','intelligentes'], rot=document.querySelector('.rotate');
 if(rot && !matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;setInterval(()=>{rot.classList.add('out');setTimeout(()=>{i=(i+1)%words.length;rot.textContent=words[i];rot.classList.remove('out')},350)},2600)}
 
-// Démo Elyon : ce qui est tapé sur le téléphone arrive sur le PC
-const ein=document.getElementById('elyon-in'), eout=document.getElementById('elyon-out'), est=document.getElementById('elyon-state');
-let et;
-ein.addEventListener('input',()=>{est.textContent='Synchronisation…';clearTimeout(et);et=setTimeout(()=>{eout.textContent=ein.value||' ';eout.classList.remove('flash');void eout.offsetWidth;eout.classList.add('flash');est.textContent='Prêt à coller'},350)});
 </script>
 </body>
 </html>
