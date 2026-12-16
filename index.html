@@ -202,19 +202,6 @@ section{padding:100px 0}
 
 /* PROJETS : un fil de couleur par projet, sans dégradé */
 .fil-orange{--c:#E0592A;--ct:#F49B73} .fil-indigo{--c:#5566B8;--ct:#9AA8EC} .fil-vert{--c:#2F7D4F;--ct:#8FD3A9} .fil-or{--c:#C9961A;--ct:#E3B84A} .fil-coton{--c:#EFE7DA;--ct:#EFE7DA} .fil-sarcelle{--c:#1F7A7A;--ct:#7FD1CF}
-.pj-trame{display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 20px}
-.pj-fil{display:block;text-decoration:none;background:var(--c);color:#fff;padding:20px 18px;min-height:118px;position:relative;transform-origin:0 50%}
-.pj-fil.fil-or,.pj-fil.fil-coton{color:var(--ink)}
-.pj-fil b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.1}
-.pj-fil span{display:block;margin-top:8px;font-size:14px;line-height:1.35;opacity:.88}
-.pj-fil::after{content:"";position:absolute;left:18px;right:18px;bottom:14px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
-.pj-fil:hover::after,.pj-fil:focus-visible::after{transform:scaleX(1)}
-@media (prefers-reduced-motion:no-preference){
-  .pj-trame.in .pj-fil{animation:tisse .7s cubic-bezier(.2,.8,.2,1) both}
-  .pj-trame.in .pj-fil:nth-child(2){animation-delay:.08s}.pj-trame.in .pj-fil:nth-child(3){animation-delay:.16s}
-  .pj-trame.in .pj-fil:nth-child(4){animation-delay:.24s}.pj-trame.in .pj-fil:nth-child(5){animation-delay:.32s}.pj-trame.in .pj-fil:nth-child(6){animation-delay:.4s}
-  @keyframes tisse{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-}
 .pj{padding-top:72px}
 .pj-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 48px;align-items:end;margin-bottom:28px}
 .pj-tete h3{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4.4rem);line-height:.95;color:#FFF8EE;grid-row:span 2;letter-spacing:-.03em}
@@ -239,8 +226,6 @@ section{padding:100px 0}
 .pj-encours h3{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);color:#A99F92}
 .pj-encours p{color:#A99F92}
 @media (max-width:960px){.pj-tete,.pj-corps,.pj-encours{grid-template-columns:1fr}.pj-tete h3{grid-row:auto}}
-@media (max-width:960px) and (min-width:721px){.pj-trame{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:720px){.pj-trame{grid-template-columns:1fr}.pj-fil{min-height:0;padding:15px 18px}.pj-fil b,.pj-fil span{display:inline}.pj-fil span{margin-left:10px}}
 
 /* WhatsApp flottant */
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:41;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;
@@ -400,7 +385,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><span class="label">02 · Projets</span><h2>Ce que j'ai construit.</h2></div>
       <p>Six applications nées d'un vrai besoin autour de moi. Chacune a sa vidéo, et toutes sont en ligne ou à télécharger.</p>
     </div>
-    <div class="pj-trame reveal" role="navigation" aria-label="Les projets"><a href="#fasox" class="pj-fil fil-orange"><b>FasoX IA</b><span>Assistant juridique</span></a><a href="#elyon" class="pj-fil fil-indigo"><b>Elyon</b><span>Presse-papiers partagé</span></a><a href="#novera" class="pj-fil fil-vert"><b>Novera</b><span>Gestion scolaire</span></a><a href="#easycv" class="pj-fil fil-or"><b>EasyCV</b><span>Générateur de CV par IA</span></a><a href="#immo" class="pj-fil fil-coton"><b>Immo Gestion</b><span>Plateforme immobilière</span></a><a href="#ittools" class="pj-fil fil-sarcelle"><b>IT Tools</b><span>Boutique en ligne</span></a></div>
     
     <article class="pj fil-orange reveal" id="fasox" aria-labelledby="t-fasox">
       <header class="pj-tete">
