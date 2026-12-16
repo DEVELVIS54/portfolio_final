@@ -201,8 +201,8 @@ section{padding:100px 0}
 
 
 /* PROJETS : un fil de couleur par projet, sans dégradé */
-.fil-orange{--c:#E0592A;--ct:#F49B73} .fil-indigo{--c:#5566B8;--ct:#9AA8EC} .fil-vert{--c:#2F7D4F;--ct:#8FD3A9} .fil-or{--c:#C9961A;--ct:#E3B84A} .fil-coton{--c:#EFE7DA;--ct:#EFE7DA}
-.pj-trame{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 20px}
+.fil-orange{--c:#E0592A;--ct:#F49B73} .fil-indigo{--c:#5566B8;--ct:#9AA8EC} .fil-vert{--c:#2F7D4F;--ct:#8FD3A9} .fil-or{--c:#C9961A;--ct:#E3B84A} .fil-coton{--c:#EFE7DA;--ct:#EFE7DA} .fil-sarcelle{--c:#1F7A7A;--ct:#7FD1CF}
+.pj-trame{display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 20px}
 .pj-fil{display:block;text-decoration:none;background:var(--c);color:#fff;padding:20px 18px;min-height:118px;position:relative;transform-origin:0 50%}
 .pj-fil.fil-or,.pj-fil.fil-coton{color:var(--ink)}
 .pj-fil b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.1}
@@ -212,7 +212,7 @@ section{padding:100px 0}
 @media (prefers-reduced-motion:no-preference){
   .pj-trame.in .pj-fil{animation:tisse .7s cubic-bezier(.2,.8,.2,1) both}
   .pj-trame.in .pj-fil:nth-child(2){animation-delay:.08s}.pj-trame.in .pj-fil:nth-child(3){animation-delay:.16s}
-  .pj-trame.in .pj-fil:nth-child(4){animation-delay:.24s}.pj-trame.in .pj-fil:nth-child(5){animation-delay:.32s}
+  .pj-trame.in .pj-fil:nth-child(4){animation-delay:.24s}.pj-trame.in .pj-fil:nth-child(5){animation-delay:.32s}.pj-trame.in .pj-fil:nth-child(6){animation-delay:.4s}
   @keyframes tisse{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
 .pj{padding-top:72px}
@@ -239,6 +239,7 @@ section{padding:100px 0}
 .pj-encours h3{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3vw,2.1rem);color:#A99F92}
 .pj-encours p{color:#A99F92}
 @media (max-width:960px){.pj-tete,.pj-corps,.pj-encours{grid-template-columns:1fr}.pj-tete h3{grid-row:auto}}
+@media (max-width:960px) and (min-width:721px){.pj-trame{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:720px){.pj-trame{grid-template-columns:1fr}.pj-fil{min-height:0;padding:15px 18px}.pj-fil b,.pj-fil span{display:inline}.pj-fil span{margin-left:10px}}
 
 /* WhatsApp flottant */
@@ -397,9 +398,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="label">02 · Projets</span><h2>Ce que j'ai construit.</h2></div>
-      <p>Cinq applications nées d'un vrai besoin autour de moi. Chacune a sa vidéo, et toutes sont en ligne ou à télécharger.</p>
+      <p>Six applications nées d'un vrai besoin autour de moi. Chacune a sa vidéo, et toutes sont en ligne ou à télécharger.</p>
     </div>
-    <div class="pj-trame reveal" role="navigation" aria-label="Les projets"><a href="#fasox" class="pj-fil fil-orange"><b>FasoX IA</b><span>Assistant juridique</span></a><a href="#elyon" class="pj-fil fil-indigo"><b>Elyon</b><span>Presse-papiers partagé</span></a><a href="#novera" class="pj-fil fil-vert"><b>Novera</b><span>Gestion scolaire</span></a><a href="#easycv" class="pj-fil fil-or"><b>EasyCV</b><span>Générateur de CV par IA</span></a><a href="#immo" class="pj-fil fil-coton"><b>Immo Gestion</b><span>Plateforme immobilière</span></a></div>
+    <div class="pj-trame reveal" role="navigation" aria-label="Les projets"><a href="#fasox" class="pj-fil fil-orange"><b>FasoX IA</b><span>Assistant juridique</span></a><a href="#elyon" class="pj-fil fil-indigo"><b>Elyon</b><span>Presse-papiers partagé</span></a><a href="#novera" class="pj-fil fil-vert"><b>Novera</b><span>Gestion scolaire</span></a><a href="#easycv" class="pj-fil fil-or"><b>EasyCV</b><span>Générateur de CV par IA</span></a><a href="#immo" class="pj-fil fil-coton"><b>Immo Gestion</b><span>Plateforme immobilière</span></a><a href="#ittools" class="pj-fil fil-sarcelle"><b>IT Tools</b><span>Boutique en ligne</span></a></div>
     
     <article class="pj fil-orange reveal" id="fasox" aria-labelledby="t-fasox">
       <header class="pj-tete">
@@ -506,10 +507,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
       </div>
     </article>
-    <div class="pj-encours reveal">
-      <h3>Boutique en ligne</h3>
-      <p>En cours de développement : catalogue, panier et commande pour les clients, espace d'administration pour les produits et les commandes.</p>
-    </div>
+    <article class="pj fil-sarcelle reveal" id="ittools" aria-labelledby="t-ittools">
+      <header class="pj-tete">
+        <h3 id="t-ittools">IT Tools</h3>
+        <p class="pj-type">Boutique en ligne · web · e-commerce</p>
+        <p class="pj-pitch">Du matériel informatique commandé en quelques clics, payé par mobile money et livré à Ouagadougou.</p>
+      </header>
+      <div class="pj-corps">
+        <figure class="pvid">
+          <video src="videos/it-tools.mp4" poster="videos/it-tools.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : IT Tools"></video>
+          <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo IT Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
+        </figure>
+        <div class="pj-infos">
+          <h4>Ce que ça fait</h4>
+          <ul class="pj-pts"><li>Catalogue par catégories, recherche, favoris et recommandations selon les produits consultés</li><li>Panier, commande et paiement Orange Money, Moov Money ou carte (FedaPay, en mode test)</li><li>Chat en direct avec le support, et espace admin pour les produits, les commandes et les paiements</li></ul>
+          <h4>Avec quoi</h4>
+          <ul class="pj-stack"><li>Angular</li><li>Laravel</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>GitHub Actions</li></ul>
+          <p class="pj-note">Hébergement gratuit : la première ouverture peut prendre jusqu'à une minute.</p>
+          <div class="pj-acts"><a class="pj-btn" href="https://it-tools-4zmb.onrender.com" target="_blank" rel="noopener">Voir le site</a></div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
