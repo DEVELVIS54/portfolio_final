@@ -85,6 +85,14 @@ nav{position:fixed;inset:12px 0 auto;z-index:50;padding:0 16px}
 .portrait figcaption b{font-family:var(--display);font-size:1.05rem}
 .portrait figcaption span{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 
+/* Entrée de la version 3D */
+.visite{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;margin-top:80px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none}
+.visite img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.visite-texte{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:34px 40px;color:var(--muted)}
+.visite-texte b{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.12;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.visite-texte .btn{margin-top:8px}
+.visite:hover .btn{background:var(--orange)}
+
 /* SECTIONS */
 section{padding:100px 0}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
@@ -278,7 +286,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 }
 
 /* RESPONSIVE */
+@media (max-width:1080px){.nav-inner .btn{display:none}}
 @media (max-width:960px){
+  .nav-links{gap:0}
+  .nav-links a{white-space:nowrap;padding:8px 9px}
   .services{grid-template-columns:1fr 1fr}
   .process ol{grid-template-columns:1fr 1fr;row-gap:30px}
   .hero-grid,.about-grid,.featured,.contact-card{grid-template-columns:1fr}
@@ -294,6 +305,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .menu-btn{display:block}
   .nav-inner .btn{display:none}
   .hero{padding-top:120px}
+  .visite{grid-template-columns:1fr;margin-top:56px}
+  .visite img{min-height:0;height:auto}
+  .visite-texte{padding:24px 22px 28px}
   section{padding:72px 0}
   .p-grid,.skills,.services,.process ol{grid-template-columns:1fr}
   .process{padding:30px 24px}
@@ -314,6 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><a href="#services">Services</a></li>
       <li><a href="#competences">Compétences</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="3d/">Version 3D</a></li>
     </ul>
     <a href="#contact" class="btn btn-dark btn-sm">Parlons de votre projet</a>
     <button class="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button>
@@ -343,6 +358,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </figure>
     </div>
 
+    <a class="visite" href="3d/">
+      <img src="3d/apercu.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+      <span class="visite-texte">
+        <b>Ce portfolio existe aussi en 3D</b>
+        <span>Entrez dans mon bureau : chaque objet ouvre un projet, mes services ou mon parcours. Environ 3&nbsp;Mo à charger.</span>
+        <span class="btn btn-dark">Visiter le bureau en 3D</span>
+      </span>
+    </a>
   </div>
 </header>
 
@@ -394,7 +417,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </header>
       <div class="pj-corps">
         <figure class="pvid">
-          <video src="videos/fasox-ia.mp4" poster="videos/fasox-ia.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : FasoX IA"></video>
+          <video src="videos/fasox-ia.mp4" poster="videos/fasox-ia.jpg" muted loop playsinline preload="none" aria-label="Vidéo de présentation : FasoX IA"></video>
           <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo FasoX IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
         <div class="pj-infos">
@@ -415,7 +438,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </header>
       <div class="pj-corps">
         <figure class="pvid">
-          <video src="videos/elyon.mp4" poster="videos/elyon.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Elyon"></video>
+          <video src="videos/elyon.mp4" poster="videos/elyon.jpg" muted loop playsinline preload="none" aria-label="Vidéo de présentation : Elyon"></video>
           <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Elyon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
         <div class="pj-infos">
@@ -436,7 +459,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </header>
       <div class="pj-corps">
         <figure class="pvid">
-          <video src="videos/novera.mp4" poster="videos/novera.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Novera"></video>
+          <video src="videos/novera.mp4" poster="videos/novera.jpg" muted loop playsinline preload="none" aria-label="Vidéo de présentation : Novera"></video>
           <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Novera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
         <div class="pj-infos">
@@ -457,7 +480,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </header>
       <div class="pj-corps">
         <figure class="pvid">
-          <video src="videos/easycv.mp4" poster="videos/easycv.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : EasyCV"></video>
+          <video src="videos/easycv.mp4" poster="videos/easycv.jpg" muted loop playsinline preload="none" aria-label="Vidéo de présentation : EasyCV"></video>
           <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo EasyCV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
         <div class="pj-infos">
@@ -478,7 +501,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </header>
       <div class="pj-corps">
         <figure class="pvid">
-          <video src="videos/immo-gestion.mp4" poster="videos/immo-gestion.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : Immo Gestion"></video>
+          <video src="videos/immo-gestion.mp4" poster="videos/immo-gestion.jpg" muted loop playsinline preload="none" aria-label="Vidéo de présentation : Immo Gestion"></video>
           <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo Immo Gestion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
         <div class="pj-infos">
@@ -499,7 +522,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </header>
       <div class="pj-corps">
         <figure class="pvid">
-          <video src="videos/it-tools.mp4" poster="videos/it-tools.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation : IT Tools"></video>
+          <video src="videos/it-tools.mp4" poster="videos/it-tools.jpg" muted loop playsinline preload="none" aria-label="Vidéo de présentation : IT Tools"></video>
           <button class="snd" type="button" aria-pressed="false" aria-label="Activer le son de la vidéo IT Tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Activer le son</span></button>
         </figure>
         <div class="pj-infos">
